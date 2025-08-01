@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>منصة تداول - نسق عصري</title>
+  <link rel="preconnect" href="https://images.app.goo.gl/cSjojA6ThVfmPLMN9">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1f4eab;
+      --accent: #f5a623;
+      --bg: #f9fbfd;
+      --radius: 8px;
+      --text: #1f1f1f;
+      font-family: 'Tajawal', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { text-decoration: none; }
+    header {
+      background: white;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e3e6ec;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      gap: 12px;
+    }
+    .logo { font-weight: bold; font-size: 1.25rem; color: var(--primary); }
+    nav { flex: 1; }
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #333;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background .2s;
+      display: inline-block;
+    }
+    nav a:hover { background: rgba(31,78,171,0.08); }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .hero {
+      padding: 80px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .hero-text {
+      flex: 1 1 400px;
+    }
+    .hero h1 {
+      font-size: 2.75rem;
+      margin: 0 0 16px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      margin: 0 0 24px;
+      max-width: 520px;
+    }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-image {
+      flex: 1 1 300px;
+      min-width: 280px;
+    }
+    .placeholder-graphic {
+      background:#e6ecf8;
+      height: 280px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position: relative;
+      overflow: hidden;
+    }
+    .placeholder-graphic svg {
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+    }
+    .section {
+      padding: 60px 24px;
+    }
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      flex: 1 1 260px;
+      box-shadow: 0 8px 24px -4px rgba(0,0,0,0.06);
+      position: relative;
+      min-width: 200px;
+    }
+    .card h3 { margin-top: 0; }
+    .feature-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      margin-top: 12px;
+    }
+    footer {
+      background: #0f1f3e;
+      color: #ccc;
+      padding: 40px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      font-size: 0.9rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .footer-col { flex: 1 1 180px; min-width: 150px; }
+    .footer-col h4 { color: white; margin-top: 0; }
+    .footer-col a { color: #ccc; display: block; margin: 4px 0; }
+    .small { font-size: 0.75rem; }
+    .tag { display: inline-block; background: rgba(31,78,171,0.08); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight:600; margin-bottom:6px; }
+    .stats { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
+    @media (max-width: 1024px) {
+      .hero h1 { font-size: 2.25rem; }
+      .hero { padding: 60px 16px; }
+      header { flex-wrap: wrap; }
+      nav { order: 3; width: 100%; }
+    }
+    @media (max-width: 768px) {
+      .cards { flex-direction: column; }
+      .hero { flex-direction: column-reverse; }
+    }
+    .hamburger {
+      display:none;
+      cursor:pointer;
+      border: none;
+      background: none;
+      font-size: 1.5rem;
+    }
+    @media (max-width: 880px) {
+      .nav-list { display: none; }
+      .hamburger { display: inline-block; }
+      .mobile-menu {
+        position: absolute;
+        top: 64px;
+        right: 24px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 12px 32px -4px rgba(0,0,0,0.1);
+        padding: 16px 20px;
+        display: none;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 200px;
+        z-index: 20;
+      }
+      .mobile-menu.show { display: flex; }
+      .mobile-menu a { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display:flex; align-items:center; gap:12px;"><div class="logo">XM</div></div>
+    <button aria-label="قائمة" class="hamburger" id="hamburger">&#9776;</button>
+    <nav>
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عنّا</a></li>
+        <li><a href="support.html">الدعم</a></li>
+        <li><a href="register.html">فتح حساب</a></li>
+        <li><a href="login.html">تسجيل دخول</a></li>
+      </ul>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عنّا</a>
+        <a href="support.html">الدعم</a>
+        <a href="register.html">فتح حساب</a>
+        <a href="login.html">تسجيل دخول</a>
+      </div>
+    </nav>
+    <div>
+      <button class="btn-primary">ابدأ</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="الصفحة الرئيسية">
+    <div class="hero-text">
+      <div class="tag">منصة احترافية</div>
+      <h1>تداول بمصداقية وسرعة</h1>
+      <p>منصة متقدمة تساعدك على الوصول إلى الأسواق المالية بأدوات ذكية وسهولة تامة، مع حماية عالية ودعم على مدار الساعة.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary">ابدأ الآن</button>
+        <button style="background:none; border:1px solid var(--primary); padding:10px 18px; border-radius:6px; font-weight:600; cursor:pointer;">تعرف أكثر</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="placeholder-graphic" aria-label="رسم بياني توضيحي">
+        <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+          <title id="title">رسم بياني توضيحي</title>
+          <rect width="100%" height="100%" fill="#d9e4fa" rx="12"></rect>
+          <circle cx="80" cy="140" r="28" fill="#ffffff" opacity="0.6"></circle>
+          <circle cx="160" cy="100" r="36" fill="#ffffff" opacity="0.6"></circle>
+          <circle cx="240" cy="160" r="24" fill="#ffffff" opacity="0.6"></circle>
+          <rect x="60" y="180" width="280" height="16" rx="8" fill="#ffffff" opacity="0.4"></rect>
+          <text x="200" y="135" text-anchor="middle" font-size="22" fill="#555">رسم بياني</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="ميزات المنصة">
+    <div style="text-align:center; max-width:1000px; margin:auto;">
+      <h2 style="margin-bottom:8px;">لماذا تختارنا؟</h2>
+      <p style="margin-top:0; color:#555;">أدوات متقدمة، أمان عالي، ودعم متواصل لتجربة تداول سلسة.</p>
+      <div class="feature-grid">
+        <div class="card">
+          <h3>تنفيذ فوري</h3>
+          <p>أوامرك تنفذ بسرعة ودقة مع محركات تنفيذ عالية الأداء.</p>
+        </div>
+        <div class="card">
+          <h3>أمن متقدم</h3>
+          <p>تشفير بيانات، حماية متعددة الطبقات، ومراقبة 24/7.</p>
+        </div>
+        <div class="card">
+          <h3>تحليلات ذكية</h3>
+          <p>لوحات بيانات تفاعلية تساعدك في فهم السوق بسرعة.</p>
+        </div>
+        <div class="card">
+          <h3>دعم مباشر</h3>
+          <p>فريق عربي متواجد على مدار الساعة للإجابة على استفساراتك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards" aria-label="مميزات إضافية">
+    <div class="card">
+      <h3>الاستقرار</h3>
+      <p>خوادم سريعة ومحمية لتداول بدون تقطيع.</p>
+    </div>
+    <div class="card">
+      <h3>الأصول المتنوعة</h3>
+      <p>عملات، أسهم، سلع، وعقود فرق بأسعار تنافسية.</p>
+    </div>
+    <div class="card">
+      <h3>واجهة سهلة</h3>
+      <p>تصميم واضح وسريع حتى للمبتدئين والمحترفين.</p>
+    </div>
+  </section>
+
+  <footer aria-label="تذييل الموقع">
+    <div class="footer-col">
+      <h4>عن المنصة</h4>
+      <p>منصة تداول مصممة لتلبية احتياجات المتداولين العرب بسرعة وأمان.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <a href="#">الرئيسية</a>
+      <a href="#">التسعير</a>
+      <a href="#">الدعم</a>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <p>البريد: support@yourdomain.com</p>
+      <p>دعم مباشر: 24/7</p>
+    </div>
+    <div class="footer-col">
+      <h4>تابعنا</h4>
+      <p class="small">فيسبوك - تويتر - لينكدإن</p>
+    </div>
+  </footer>
+
+  <script>
+    const hamb = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+    hamb.addEventListener('click', () => {
+      menu.classList.toggle('show');
+    });
+    document.addEventListener('click', (e) => {
+      if (!hamb.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+</html>

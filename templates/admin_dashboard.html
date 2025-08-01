@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة التحكم - المستخدمين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:#1f4eab;
+      --bg:#f4f7fc;
+      --radius:8px;
+      font-family:'Tajawal',sans-serif;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;background:var(--bg);color:#1f1f1f;line-height:1.4;}
+    header{background:white;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+    .logo{font-weight:700;color:var(--primary);}
+    .btn{background:var(--primary);color:white;border:none;padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:600;}
+    .container{max-width:1100px;margin:30px auto;padding:0 12px;}
+    table{width:100%;border-collapse:collapse;background:white;border-radius:8px;overflow:hidden;box-shadow:0 12px 40px -10px rgba(31,78,171,0.15);}
+    th,td{padding:14px 12px;text-align:right;border-bottom:1px solid #e3e6ec;}
+    th{background:#eef4fb;font-weight:600;}
+    tr:last-child td{border-bottom:none;}
+    .status {padding:6px 12px;border-radius:999px;font-size:12px;display:inline-block;}
+    .active {background:#d4f0db;color:#1a6b2c;}
+    .inactive {background:#ffe3e3;color:#a94442;}
+    .actions a{margin-left:8px;text-decoration:none;font-size:0.9rem;}
+    .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+    .search {padding:8px 12px;border:1px solid #d8dde5;border-radius:6px;width:250px;}
+    .user-row:hover{background:#f9fbfd;}
+    .small{font-size:0.8rem;color:#666;margin-top:4px;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">لوحة التحكم</div>
+    <div>
+      <a href="/admin/logout" style="text-decoration:none;"><button class="btn">تسجيل خروج</button></a>
+    </div>
+  </header>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h2 style="margin:0;">المستخدمون المسجلون</h2>
+        <div class="small">تقدر تعطّل أو تحذف أي مستخدم من هنا.</div>
+      </div>
+      <div>
+        <input class="search" placeholder="ابحث بالإيميل أو الاسم..." aria-label="بحث"/>
+      </div>
+    </div>
+    <table aria-label="قائمة المستخدمين">
+      <thead>
+        <tr>
+          <th>الاسم الكامل</th>
+          <th>الإيميل</th>
+          <th>رقم الهاتف</th>
+          <th>تاريخ الإنشاء</th>
+          <th>الحالة</th>
+          <th>إجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr class="user-row">
+          <td>{{ u.fullname }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.phone }}</td>
+          <td>{{ u.created_at }}</td>
+          <td>
+            {% if u.active %}
+              <span class="status active">مفعل</span>
+            {% else %}
+              <span class="status inactive">معطل</span>
+            {% endif %}
+          </td>
+          <td class="actions">
+            <a href="/admin/toggle/{{ u.id }}">{{ 'تعطيل' if u.active else 'تفعيل' }}</a>
+            <a href="/admin/delete/{{ u.id }}" style="color:#a94442;">حذف</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

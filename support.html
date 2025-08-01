@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الدعم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+  
+<style>
+  :root {
+    --primary: #1f4eab;
+    --accent: #f5a623;
+    --bg: #f9fbfd;
+    --radius: 8px;
+    --text: #1f1f1f;
+    font-family: 'Tajawal', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  a { text-decoration: none; }
+  header {
+    background: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e3e6ec;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    gap: 12px;
+  }
+  .logo { font-weight: bold; font-size: 1.25rem; color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .card { background: white; border-radius: var(--radius); padding: 32px; box-shadow: 0 12px 32px -4px rgba(0,0,0,0.08); max-width: 500px; margin:auto; }
+  input { width: 100%; padding: 12px 14px; margin:8px 0 16px; border:1px solid #d8dde5; border-radius:6px; font-size:1rem; }
+  .form-group { margin-bottom:12px; }
+  .small-link { font-size:0.9rem; display:inline-block; margin-top:8px; }
+  .flex { display:flex; gap:12px; }
+</style>
+
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center; gap:12px;"><div class="logo">XM</div></div>
+    <button aria-label="قائمة" class="hamburger" id="hamburger">&#9776;</button>
+    <nav>
+      <ul class="nav-list" id="navList">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">عنّا</a></li>
+        <li><a href="support.html">الدعم</a></li>
+        <li><a href="register.html">فتح حساب</a></li>
+        <li><a href="login.html">تسجيل دخول</a></li>
+      </ul>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عنّا</a>
+        <a href="support.html">الدعم</a>
+        <a href="register.html">فتح حساب</a>
+        <a href="login.html">تسجيل دخول</a>
+      </div>
+    </nav>
+    <div>
+      <button class="btn-primary">ابدأ</button>
+    </div>
+  </header>
+  <main style="padding:60px 20px; max-width:900px; margin:auto;">
+    <h1>الدعم والمساعدة</h1>
+    <p>فريقنا متواجد للإجابة على استفساراتك ومساعدتك على مدار الساعة. 
+    يمكنك التواصل معنا عبر الطرق التالية:</p>
+
+    <h2>وسائل التواصل</h2>
+    <ul>
+      <li>البريد الإلكتروني: support@yourdomain.com</li>
+      <li>الهاتف: +20 123 456 7890</li>
+      <li>دردشة مباشرة: متوفرة 24/7</li>
+    </ul>
+
+    <h2>الأسئلة الشائعة</h2>
+    <h3>كيف أفتح حساب جديد؟</h3>
+    <p>يمكنك التوجه إلى صفحة <a href="register.html">فتح حساب</a> وملء البيانات المطلوبة.</p>
+
+    <h3>هل المنصة آمنة؟</h3>
+    <p>نعم، جميع بياناتك محمية بتشفير متقدم ونظم أمان متعددة.</p>
+
+    <h3>كيف أتواصل مع خدمة العملاء؟</h3>
+    <p>من خلال البريد الإلكتروني أو الدردشة المباشرة على مدار الساعة.</p>
+
+    <h2>أرسل لنا رسالة</h2>
+    <form style="margin-top:20px;">
+      <div class="form-group">
+        <label for="name">الاسم</label>
+        <input type="text" id="name" name="name" placeholder="اكتب اسمك" required/>
+      </div>
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label for="msg">رسالتك</label>
+        <textarea id="msg" name="msg" rows="5" style="width:100%; padding:12px; border:1px solid #d8dde5; border-radius:6px;" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary">إرسال</button>
+    </form>
+  </main>
+</body>
+</html>
